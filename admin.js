@@ -1,5 +1,5 @@
-﻿// ============================================================
-// supabase-config.js â€” Supabase client initialization
+// ============================================================
+// supabase-config.js — Supabase client initialization
 // ============================================================
 
 const SUPABASE_URL = 'https://xblsoprouwrdjfdjixia.supabase.co';
@@ -23,21 +23,21 @@ try {
     console.error('Error initializing Supabase client:', err.message);
 }
 // ============================================================
-// data.js â€” Shared data layer for M.A. Fitness Gym Management
+// data.js — Shared data layer for M.A. Fitness Gym Management
 // Uses Supabase to persist data in the cloud.
 // ============================================================
 
-// â”€â”€ Plan Definitions â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Plan Definitions ──────────────────────────────────────────
 const PLANS = {
     estandar: {
         id: 'estandar',
-        name: 'EstÃ¡ndar',
+        name: 'Estándar',
         options: [
-            { days: 2, fee: 32000, label: '2 dÃ­as â€” $32.000' },
-            { days: 3, fee: 36000, label: '3 dÃ­as â€” $36.000' },
-            { days: 4, fee: 40000, label: '4 dÃ­as â€” $40.000' },
-            { days: 5, fee: 45000, label: '5 dÃ­as â€” $45.000' },
-            { days: 'libre', fee: 48000, label: 'Pase Libre â€” $48.000' },
+            { days: 2, fee: 32000, label: '2 días — $32.000' },
+            { days: 3, fee: 36000, label: '3 días — $36.000' },
+            { days: 4, fee: 40000, label: '4 días — $40.000' },
+            { days: 5, fee: 45000, label: '5 días — $45.000' },
+            { days: 'libre', fee: 48000, label: 'Pase Libre — $48.000' },
         ]
     },
     personalizado: {
@@ -52,19 +52,19 @@ const PLANS = {
     }
 };
 
-// â”€â”€ Routines Library â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Routines Library ──────────────────────────────────────────
 const ROUTINES_LIBRARY = [
     {
         id: 'r1',
         name: 'Hipertrofia Tren Superior',
         level: 'Intermedio',
-        days: 'Lunes / MiÃ©rcoles / Viernes',
+        days: 'Lunes / Miércoles / Viernes',
         exercises: [
             { name: 'Press de banca plano', sets: 4, reps: '10-12' },
             { name: 'Remo con barra', sets: 4, reps: '10-12' },
             { name: 'Press militar', sets: 3, reps: '10' },
-            { name: 'Curl de bÃ­ceps', sets: 3, reps: '12' },
-            { name: 'TrÃ­ceps en polea', sets: 3, reps: '12' },
+            { name: 'Curl de bíceps', sets: 3, reps: '12' },
+            { name: 'Tríceps en polea', sets: 3, reps: '12' },
             { name: 'Elevaciones laterales', sets: 3, reps: '15' },
         ]
     },
@@ -72,35 +72,35 @@ const ROUTINES_LIBRARY = [
         id: 'r2',
         name: 'Hipertrofia Tren Inferior',
         level: 'Intermedio',
-        days: 'Martes / Jueves / SÃ¡bado',
+        days: 'Martes / Jueves / Sábado',
         exercises: [
             { name: 'Sentadilla con barra', sets: 4, reps: '8-10' },
             { name: 'Prensa de piernas', sets: 4, reps: '12' },
             { name: 'Peso muerto rumano', sets: 3, reps: '10' },
-            { name: 'ExtensiÃ³n de cuÃ¡driceps', sets: 3, reps: '12' },
+            { name: 'Extensión de cuádriceps', sets: 3, reps: '12' },
             { name: 'Curl femoral', sets: 3, reps: '12' },
-            { name: 'ElevaciÃ³n de gemelos', sets: 4, reps: '15' },
+            { name: 'Elevación de gemelos', sets: 4, reps: '15' },
         ]
     },
     {
         id: 'r3',
         name: 'Full Body Principiante',
         level: 'Principiante',
-        days: 'Lunes / MiÃ©rcoles / Viernes',
+        days: 'Lunes / Miércoles / Viernes',
         exercises: [
             { name: 'Sentadilla goblet', sets: 3, reps: '12' },
             { name: 'Press de pecho con mancuernas', sets: 3, reps: '12' },
             { name: 'Remo con mancuerna', sets: 3, reps: '12' },
             { name: 'Zancadas', sets: 3, reps: '10 c/lado' },
             { name: 'Plancha abdominal', sets: 3, reps: '30s' },
-            { name: 'ElongaciÃ³n general', sets: 1, reps: '10 min' },
+            { name: 'Elongación general', sets: 1, reps: '10 min' },
         ]
     },
     {
         id: 'r4',
         name: 'Quema de Grasa HIIT',
         level: 'Avanzado',
-        days: 'Martes / Jueves / SÃ¡bado',
+        days: 'Martes / Jueves / Sábado',
         exercises: [
             { name: 'Burpees', sets: 4, reps: '15' },
             { name: 'Mountain climbers', sets: 4, reps: '20' },
@@ -118,17 +118,17 @@ const ROUTINES_LIBRARY = [
         exercises: [
             { name: 'TRX rows', sets: 3, reps: '12' },
             { name: 'Thrusters', sets: 3, reps: '10' },
-            { name: 'Planchas dinÃ¡micas', sets: 3, reps: '12' },
-            { name: 'Salto al cajÃ³n', sets: 3, reps: '10' },
+            { name: 'Planchas dinámicas', sets: 3, reps: '12' },
+            { name: 'Salto al cajón', sets: 3, reps: '10' },
             { name: 'Wall balls', sets: 3, reps: '15' },
             { name: 'Farmer walk', sets: 3, reps: '30m' },
         ]
     },
     {
         id: 'r6',
-        name: 'Fuerza MÃ¡xima',
+        name: 'Fuerza Máxima',
         level: 'Avanzado',
-        days: 'Lunes / MiÃ©rcoles / Viernes',
+        days: 'Lunes / Miércoles / Viernes',
         exercises: [
             { name: 'Sentadilla trasera', sets: 5, reps: '5' },
             { name: 'Press de banca', sets: 5, reps: '5' },
@@ -140,7 +140,7 @@ const ROUTINES_LIBRARY = [
     },
 ];
 
-// â”€â”€ Field Mapping: JS camelCase â†” DB snake_case â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Field Mapping: JS camelCase ↔ DB snake_case ───────────────
 function memberToDb(member) {
     const dbRow = {};
     if (member.name !== undefined) dbRow.name = member.name;
@@ -152,6 +152,7 @@ function memberToDb(member) {
     if (member.paidMonth !== undefined) dbRow.paid_month = member.paidMonth;
     if (member.routine !== undefined) dbRow.routine = member.routine;
     if (member.registeredAt !== undefined) dbRow.registered_at = member.registeredAt;
+    if (member.pathologies !== undefined) dbRow.pathologies = member.pathologies;
     return dbRow;
 }
 
@@ -167,10 +168,11 @@ function dbToMember(row) {
         paidMonth: row.paid_month,
         routine: row.routine,
         registeredAt: row.registered_at,
+        pathologies: row.pathologies,
     };
 }
 
-// â”€â”€ Supabase Data Helpers (async) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Supabase Data Helpers (async) ─────────────────────────────
 async function loadMembers() {
     const { data, error } = await window.supabaseApp
         .from('members')
@@ -260,9 +262,9 @@ async function togglePayment(memberId) {
     await updateMember(member);
 }
 
-// â”€â”€ Formatting Helpers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Formatting Helpers ────────────────────────────────────────
 function formatDate(dateString) {
-    if (!dateString) return 'â€”';
+    if (!dateString) return '—';
     const options = { day: '2-digit', month: 'short', year: 'numeric' };
     return new Date(dateString + 'T12:00:00').toLocaleDateString('es-AR', options);
 }
@@ -272,7 +274,7 @@ function formatCurrency(amount) {
     return '$' + amount.toLocaleString('es-AR');
 }
 
-// â”€â”€ Payment / Month Helpers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Payment / Month Helpers ───────────────────────────────────
 function getCurrentMonth() {
     const now = new Date();
     return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
@@ -307,7 +309,7 @@ function getPlanDisplayName(member) {
     if (!plan) return member.plan;
     let label = plan.name;
     if (member.plan === 'estandar' && member.daysPerWeek) {
-        label += member.daysPerWeek === 'libre' ? ' (Pase Libre)' : ` (${member.daysPerWeek} dÃ­as)`;
+        label += member.daysPerWeek === 'libre' ? ' (Pase Libre)' : ` (${member.daysPerWeek} días)`;
     }
     return label;
 }
@@ -321,7 +323,7 @@ function getFeeDisplay(member) {
     return formatCurrency(member.fee);
 }
 // ============================================================
-// admin.js â€” Admin panel logic for M.A. Fitness (Supabase)
+// admin.js — Admin panel logic for M.A. Fitness (Supabase)
 // ============================================================
 
 const ROWS_PER_PAGE = 15;
@@ -347,7 +349,7 @@ if (document.readyState === 'loading') {
     initAdminApp();
 }
 
-// â”€â”€ Admin Authentication â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Admin Authentication ──────────────────────────────────────
 function initAdminAuth() {
     const overlay = document.getElementById('admin-login-overlay');
     const app = document.getElementById('admin-app');
@@ -371,7 +373,7 @@ function initAdminAuth() {
             app.style.display = '';
             initApp();
         } else {
-            errorEl.textContent = 'ContraseÃ±a incorrecta.';
+            errorEl.textContent = 'Contraseña incorrecta.';
             errorEl.classList.add('shake');
             setTimeout(() => errorEl.classList.remove('shake'), 500);
             passwordInput.value = '';
@@ -392,13 +394,13 @@ function initApp() {
     bindEvents();
 }
 
-// â”€â”€ Navigation â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Navigation ────────────────────────────────────────────────
 function initNav() {
     const btns = document.querySelectorAll('.nav-btn[data-target]');
     const views = document.querySelectorAll('.view-section');
     const titles = {
         dashboard: { t: 'Dashboard', s: 'Resumen general del gimnasio.' },
-        members: { t: 'GestiÃ³n de Socios', s: 'Administra socios, cuotas y rutinas.' },
+        members: { t: 'Gestión de Socios', s: 'Administra socios, cuotas y rutinas.' },
         routines: { t: 'Biblioteca de Rutinas', s: 'Rutinas predefinidas disponibles para asignar.' },
     };
 
@@ -415,7 +417,7 @@ function initNav() {
     });
 }
 
-// â”€â”€ Refresh Everything â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Refresh Everything ────────────────────────────────────────
 async function refreshAll() {
     const members = await loadMembers();
     renderDashboard(members);
@@ -423,7 +425,7 @@ async function refreshAll() {
     renderRoutinesLibrary();
 }
 
-// â”€â”€ Dashboard â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Dashboard ─────────────────────────────────────────────────
 function renderDashboard(members) {
     const total = members.length;
     const paid = members.filter(m => isPaidThisMonth(m)).length;
@@ -455,7 +457,7 @@ function renderDashboard(members) {
                     <div class="avatar">${getInitials(m.name)}</div>
                     <div class="user-details">
                         <h4>${m.name}</h4>
-                        <p>${getPlanDisplayName(m)} Â· ${getFeeDisplay(m)}</p>
+                        <p>${getPlanDisplayName(m)} · ${getFeeDisplay(m)}</p>
                     </div>
                 </div>
                 <span class="badge ${pd ? 'success' : 'danger'}">${pd ? 'Pagado' : 'No pagado'}</span>
@@ -484,7 +486,7 @@ function renderDashboard(members) {
     }
 }
 
-// â”€â”€ Members Table â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Members Table ─────────────────────────────────────────────
 async function applyFiltersAndRender() {
     const members = await loadMembers();
     const search = document.getElementById('search-member').value.toLowerCase().trim();
@@ -541,7 +543,7 @@ function renderMembersPage() {
                 </div>
             </td>
             <td class="mono">${m.dni}</td>
-            <td class="mono">${m.phone || 'â€”'}</td>
+            <td class="mono">${m.phone || '—'}</td>
             <td>${getPlanDisplayName(m)}</td>
             <td>${getFeeDisplay(m)}</td>
             <td>
@@ -550,7 +552,7 @@ function renderMembersPage() {
                     ${pd ? 'Pagado' : 'No pagado'}
                 </button>
             </td>
-            <td>${hasRt ? '<span class="routine-tag"><i class="fas fa-check"></i> Asignada</span>' : '<span class="text-muted">â€”</span>'}</td>
+            <td>${hasRt ? '<span class="routine-tag"><i class="fas fa-check"></i> Asignada</span>' : '<span class="text-muted">—</span>'}</td>
             <td>
                 <div style="display:flex;gap:4px;">
                     <button class="icon-btn edit" title="Editar datos" onclick="openEditModal(${m.id})"><i class="fas fa-edit"></i></button>
@@ -570,7 +572,7 @@ async function handleTogglePayment(memberId) {
 }
 
 async function confirmDelete(id, name) {
-    if (confirm(`Â¿Eliminar a ${name}? Esta acciÃ³n no se puede deshacer.`)) {
+    if (confirm(`¿Eliminar a ${name}? Esta acción no se puede deshacer.`)) {
         await deleteMember(id);
         await refreshAll();
     }
@@ -600,7 +602,7 @@ function goToPage(page) {
     renderMembersPage();
 }
 
-// â”€â”€ Edit Modal (data only, no routine) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Edit Modal (data only, no routine) ────────────────────────
 async function openEditModal(memberId) {
     const members = await loadMembers();
     const member = members.find(m => m.id === memberId);
@@ -612,6 +614,7 @@ async function openEditModal(memberId) {
     document.getElementById('edit-phone').value = member.phone || '';
     document.getElementById('edit-plan').value = member.plan;
     document.getElementById('edit-days').value = member.daysPerWeek || '2';
+    document.getElementById('edit-pathology').value = member.pathologies || 'No registra patologías ni lesiones previas.';
 
     if (member.plan === 'estandar') {
         const opt = PLANS.estandar.options.find(o => String(o.days) === String(member.daysPerWeek));
@@ -620,7 +623,7 @@ async function openEditModal(memberId) {
         document.getElementById('edit-fee').value = member.fee || '';
     }
 
-    document.getElementById('modal-title').textContent = `Editar â€” ${member.name}`;
+    document.getElementById('modal-title').textContent = `Editar — ${member.name}`;
     document.getElementById('modal-overlay').classList.add('open');
 }
 
@@ -652,7 +655,7 @@ async function saveModal() {
     await refreshAll();
 }
 
-// â”€â”€ Full-Screen Routine Editor â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Full-Screen Routine Editor ────────────────────────────────
 async function openRoutineEditor(memberId) {
     const members = await loadMembers();
     const member = members.find(m => m.id === memberId);
@@ -664,7 +667,7 @@ async function openRoutineEditor(memberId) {
     // Build table header: 2 rows (day names + sub-columns)
     let theadHtml = '<tr class="routine-day-header">';
     for (let d = 0; d < ROUTINE_DAYS; d++) {
-        theadHtml += `<th colspan="4">DÃ­a ${d + 1}</th>`;
+        theadHtml += `<th colspan="4">Día ${d + 1}</th>`;
     }
     theadHtml += '</tr><tr class="routine-sub-header">';
     for (let d = 0; d < ROUTINE_DAYS; d++) {
@@ -687,10 +690,10 @@ async function openRoutineEditor(memberId) {
             const se = (day.series || '').replace(/"/g, '&quot;');
             const re = (day.rep || '').replace(/"/g, '&quot;');
             const pe = (day.peso || '').replace(/"/g, '&quot;');
-            tbodyHtml += `<td><input type="text" class="rc" data-r="${r}" data-d="${d}" data-f="ejercicio" value="${ej}" placeholder="â€”"></td>`;
-            tbodyHtml += `<td><input type="text" class="rc rc-sm" data-r="${r}" data-d="${d}" data-f="series" value="${se}" placeholder="â€”"></td>`;
-            tbodyHtml += `<td><input type="text" class="rc rc-sm" data-r="${r}" data-d="${d}" data-f="rep" value="${re}" placeholder="â€”"></td>`;
-            tbodyHtml += `<td><input type="text" class="rc rc-sm" data-r="${r}" data-d="${d}" data-f="peso" value="${pe}" placeholder="â€”"></td>`;
+            tbodyHtml += `<td><input type="text" class="rc" data-r="${r}" data-d="${d}" data-f="ejercicio" value="${ej}" placeholder="—"></td>`;
+            tbodyHtml += `<td><input type="text" class="rc rc-sm" data-r="${r}" data-d="${d}" data-f="series" value="${se}" placeholder="—"></td>`;
+            tbodyHtml += `<td><input type="text" class="rc rc-sm" data-r="${r}" data-d="${d}" data-f="rep" value="${re}" placeholder="—"></td>`;
+            tbodyHtml += `<td><input type="text" class="rc rc-sm" data-r="${r}" data-d="${d}" data-f="peso" value="${pe}" placeholder="—"></td>`;
         }
         tbodyHtml += '</tr>';
     }
@@ -735,7 +738,7 @@ async function saveRoutine() {
     await refreshAll();
 }
 
-// â”€â”€ Routines Library â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Routines Library ──────────────────────────────────────────
 function renderRoutinesLibrary() {
     const images = [
         'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=600&auto=format&fit=crop',
@@ -758,7 +761,7 @@ function renderRoutinesLibrary() {
                     ${r.exercises.map(e => `
                         <div class="exercise-row">
                             <span>${e.name}</span>
-                            <span class="text-muted">${e.sets}Ã—${e.reps}</span>
+                            <span class="text-muted">${e.sets}×${e.reps}</span>
                         </div>
                     `).join('')}
                 </div>
@@ -767,7 +770,7 @@ function renderRoutinesLibrary() {
     `).join('');
 }
 
-// â”€â”€ Events â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Events ────────────────────────────────────────────────────
 function bindEvents() {
     document.getElementById('search-member').addEventListener('input', () => applyFiltersAndRender());
     document.getElementById('filter-plan').addEventListener('change', () => applyFiltersAndRender());
@@ -804,7 +807,7 @@ function bindEvents() {
     document.getElementById('btn-close-routine').addEventListener('click', closeRoutineEditor);
 
     document.getElementById('btn-reset-db').addEventListener('click', async () => {
-        if (confirm('Â¿Borrar TODOS los socios? Esta acciÃ³n no se puede deshacer.')) {
+        if (confirm('¿Borrar TODOS los socios? Esta acción no se puede deshacer.')) {
             await resetDatabase();
             await refreshAll();
         }
@@ -817,5 +820,58 @@ function bindEvents() {
         document.getElementById('admin-login-overlay').style.display = '';
         document.getElementById('admin-password').value = '';
         document.getElementById('admin-login-error').textContent = '';
+    });
+    
+    // Mass Update Prices Logic
+    document.getElementById('btn-mass-update-prices').addEventListener('click', () => {
+        // Pre-fill current prices from PLANS object
+        const opts = PLANS.estandar.options;
+        document.getElementById('price-2-days').value = opts.find(o => String(o.days) === '2')?.fee || 32000;
+        document.getElementById('price-3-days').value = opts.find(o => String(o.days) === '3')?.fee || 36000;
+        document.getElementById('price-4-days').value = opts.find(o => String(o.days) === '4')?.fee || 40000;
+        document.getElementById('price-5-days').value = opts.find(o => String(o.days) === '5')?.fee || 45000;
+        document.getElementById('price-libre').value = opts.find(o => String(o.days) === 'libre')?.fee || 48000;
+        
+        document.getElementById('prices-modal-overlay').classList.add('open');
+    });
+
+    const closePricesModal = () => document.getElementById('prices-modal-overlay').classList.remove('open');
+    document.getElementById('prices-modal-close').addEventListener('click', closePricesModal);
+    document.getElementById('prices-modal-cancel').addEventListener('click', closePricesModal);
+
+    document.getElementById('prices-modal-save').addEventListener('click', async () => {
+        if(!confirm('¿Estás seguro de que quieres actualizar las cuotas de TODOS los socios actuales en el plan Estándar? Esta operación actualizará la base de datos de manera masiva.')) return;
+        
+        const btn = document.getElementById('prices-modal-save');
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Actualizando...';
+        btn.disabled = true;
+
+        const newPrices = {
+            '2': parseInt(document.getElementById('price-2-days').value) || 0,
+            '3': parseInt(document.getElementById('price-3-days').value) || 0,
+            '4': parseInt(document.getElementById('price-4-days').value) || 0,
+            '5': parseInt(document.getElementById('price-5-days').value) || 0,
+            'libre': parseInt(document.getElementById('price-libre').value) || 0
+        };
+
+        const members = await loadMembers();
+        const standarMembers = members.filter(m => m.plan === 'estandar');
+        
+        for (const m of standarMembers) {
+            const days = String(m.daysPerWeek);
+            if (newPrices[days] !== undefined && m.fee !== newPrices[days]) {
+                m.fee = newPrices[days];
+                await updateMember(m);
+            }
+        }
+        
+        btn.innerHTML = '<i class="fas fa-check"></i> ¡Listo!';
+        setTimeout(() => {
+            btn.innerHTML = '<i class="fas fa-sync-alt"></i> Actualizar a todos';
+            btn.disabled = false;
+            closePricesModal();
+            refreshAll();
+            alert('Las cuotas de los socios actuales han sido actualizadas. NOTA IMPORTANTE: Para que los precios cambien en la web pública para los NUEVOS registros, debes modificar las cuotas en el código de los archivos public.js y admin.js.');
+        }, 1500);
     });
 }

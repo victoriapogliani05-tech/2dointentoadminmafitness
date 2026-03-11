@@ -164,6 +164,7 @@
                                 <option value="unpaid">No pagado</option>
                             </select>
                         </div>
+                        <button class="btn-primary" id="btn-mass-update-prices" style="margin-left:auto;"><i class="fas fa-sync-alt"></i> Actualizar Precios Estándar</button>
                     </div>
                     <div class="table-container">
                         <table class="data-table">
@@ -240,12 +241,56 @@
                     <div class="form-group">
                         <label>Cuota ($)</label>
                         <input type="number" id="edit-fee" step="500">
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label><i class="fas fa-stethoscope"></i> Patologías o lesiones</label>
+                        <textarea id="edit-pathology" readonly rows="2" style="background: var(--surface); color: var(--text-muted); cursor: not-allowed;"></textarea>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
                 <button class="btn-secondary" id="modal-cancel">Cancelar</button>
                 <button class="btn-primary" id="modal-save"><i class="fas fa-save"></i> Guardar Cambios</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── Update Standard Prices Modal ──────────────────────────── -->
+    <div class="modal-overlay" id="prices-modal-overlay">
+        <div class="modal" style="max-width:400px;">
+            <div class="modal-header">
+                <h2 id="prices-modal-title">Actualizar Precios Estándar</h2>
+                <button class="modal-close" id="prices-modal-close"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <p class="text-muted" style="margin-bottom:15px; font-size:0.9rem;">
+                    Esta acción actualizará la cuota mensual de <b>todos los socios actuales</b> que tengan el plan Estándar, basándose en la cantidad de días de cada uno.
+                </p>
+                <div class="form-grid" style="grid-template-columns: 1fr;">
+                    <div class="form-group">
+                        <label>Precio 2 días ($)</label>
+                        <input type="number" id="price-2-days" step="500">
+                    </div>
+                    <div class="form-group">
+                        <label>Precio 3 días ($)</label>
+                        <input type="number" id="price-3-days" step="500">
+                    </div>
+                    <div class="form-group">
+                        <label>Precio 4 días ($)</label>
+                        <input type="number" id="price-4-days" step="500">
+                    </div>
+                    <div class="form-group">
+                        <label>Precio 5 días ($)</label>
+                        <input type="number" id="price-5-days" step="500">
+                    </div>
+                    <div class="form-group">
+                        <label>Precio Pase Libre ($)</label>
+                        <input type="number" id="price-libre" step="500">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="prices-modal-cancel">Cancelar</button>
+                <button class="btn-primary" id="prices-modal-save"><i class="fas fa-sync-alt"></i> Actualizar a todos</button>
             </div>
         </div>
     </div>
