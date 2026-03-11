@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M.A. Fitness | Panel de Administración</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- ── Admin Login Screen ────────────────────────────────── -->
+    <div class="admin-login-overlay" id="admin-login-overlay">
+        <div class="admin-login-card">
+            <div class="admin-login-logo">
+                <h2>M.A. <span>FITNESS</span></h2>
+                <p class="admin-login-tag">Panel de Administración</p>
+            </div>
+            <div class="admin-login-form">
+                <div class="admin-login-input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="admin-password" placeholder="Contraseña de acceso" autocomplete="off">
+                </div>
+                <button class="btn-primary admin-login-btn" id="btn-admin-login">
+                    <i class="fas fa-sign-in-alt"></i> Ingresar
+                </button>
+                <p class="admin-login-error" id="admin-login-error"></p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ── Full-Screen Routine Editor (must be first child for z-index) ── -->
+    <div class="routine-fullscreen-overlay" id="routine-overlay">
+        <div class="routine-fullscreen-header">
+            <div class="routine-fs-title">
+                <h2><i class="fas fa-dumbbell"></i> Rutina — <span id="routine-member-name"></span></h2>
+            </div>
+            <div class="routine-fs-actions">
+                <button class="btn-primary" id="btn-save-routine"><i class="fas fa-save"></i> Guardar</button>
+                <button class="btn-secondary" id="btn-close-routine"><i class="fas fa-times"></i> Cerrar</button>
+            </div>
+        </div>
+        <div class="routine-fullscreen-body">
+            <input type="hidden" id="routine-member-id">
+            <div class="routine-table-scroll">
+                <table class="routine-edit-table" id="routine-edit-table">
+                    <thead id="routine-edit-thead"></thead>
+                    <tbody id="routine-edit-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-container" id="admin-app" style="display:none;">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>M.A. <span>FITNESS</span></h2>
+                <p class="sidebar-tag">Admin Panel</p>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="nav-btn active" data-target="dashboard">
+                    <i class="fas fa-home"></i> Dashboard
+                </button>
+                <button class="nav-btn" data-target="members">
+                    <i class="fas fa-users"></i> Socios
+                </button>
+                <button class="nav-btn" data-target="routines">
+                    <i class="fas fa-dumbbell"></i> Rutinas
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+
+                <button class="nav-btn" id="btn-admin-logout" title="Cerrar sesión admin">
+                    <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-left">
+                    <h1 id="page-title">Dashboard</h1>
+                    <p id="page-subtitle">Resumen general del gimnasio.</p>
+                </div>
+                <div class="header-right">
+                    <button class="btn-outline" id="btn-reset-db" title="Borrar todos los datos">
+                        <i class="fas fa-trash-alt"></i> Reset DB
+                    </button>
+                </div>
+            </header>
+
+            <div class="content-body">
+
+                <!-- ── Dashboard ──────────────────────── -->
+                <section id="dashboard" class="view-section active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-users"></i></div>
+                            <div class="stat-info">
+                                <h3>Total Socios</h3>
+                                <p class="stat-value" id="stat-total">—</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon success"><i class="fas fa-check-circle"></i></div>
+                            <div class="stat-info">
+                                <h3>Pagados</h3>
+                                <p class="stat-value" id="stat-active">—</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background:var(--danger-bg);color:var(--danger)"><i
+                                    class="fas fa-times-circle"></i></div>
+                            <div class="stat-info">
+                                <h3>No Pagados</h3>
+                                <p class="stat-value" id="stat-overdue">—</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-widgets">
+                        <div class="widget expirations-widget">
+                            <div class="widget-header">
+                                <h3><i class="fas fa-bell"></i> Últimos Registros</h3>
+                            </div>
+                            <div class="widget-body">
+                                <ul class="expiration-list" id="dash-recent"></ul>
+                                <p class="text-muted empty-msg" id="dash-empty"
+                                    style="display:none;text-align:center;padding:20px;">No hay socios registrados aún.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="widget activity-widget">
+                            <div class="widget-header">
+                                <h3><i class="fas fa-fire"></i> Planes</h3>
+                            </div>
+                            <div class="widget-body" id="dash-plans"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ── Members ────────────────────────── -->
+                <section id="members" class="view-section">
+                    <div class="section-actions">
+                        <div class="search-bar">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="Buscar por nombre o DNI..." id="search-member">
+                        </div>
+                        <div class="filter-group">
+                            <select id="filter-plan" class="select-filter">
+                                <option value="">Todos los planes</option>
+                                <option value="estandar">Estándar</option>
+                                <option value="personalizado">Personalizado</option>
+                                <option value="online">Online</option>
+                            </select>
+                            <select id="filter-status" class="select-filter">
+                                <option value="">Todos los estados</option>
+                                <option value="paid">Pagado</option>
+                                <option value="unpaid">No pagado</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Socio</th>
+                                    <th>DNI</th>
+                                    <th>Teléfono</th>
+                                    <th>Plan</th>
+                                    <th>Cuota</th>
+                                    <th>Cuota Mes</th>
+                                    <th>Rutina</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="members-tbody"></tbody>
+                        </table>
+                    </div>
+                    <p class="text-muted empty-msg" id="members-empty"
+                        style="display:none;text-align:center;padding:40px;">No hay socios registrados. Los socios se
+                        registran desde la <a href="index.html" style="color:var(--accent-primary)">página pública</a>.
+                    </p>
+                    <div class="pagination" id="pagination"></div>
+                </section>
+
+                <!-- ── Routines Library ────────────────── -->
+                <section id="routines" class="view-section">
+                    <div class="routines-grid" id="routines-grid"></div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- ── Edit Member Modal ───────────────────────────────── -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modal-title">Editar Socio</h2>
+                <button class="modal-close" id="modal-close"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="edit-id">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Nombre</label>
+                        <input type="text" id="edit-name">
+                    </div>
+                    <div class="form-group">
+                        <label>DNI</label>
+                        <input type="text" id="edit-dni" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label>Teléfono</label>
+                        <input type="text" id="edit-phone">
+                    </div>
+                    <div class="form-group">
+                        <label>Plan</label>
+                        <select id="edit-plan">
+                            <option value="estandar">Estándar</option>
+                            <option value="personalizado">Personalizado</option>
+                            <option value="online">Online</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="edit-days-group">
+                        <label>Días por semana</label>
+                        <select id="edit-days">
+                            <option value="2">2 días</option>
+                            <option value="3">3 días</option>
+                            <option value="4">4 días</option>
+                            <option value="5">5 días</option>
+                            <option value="libre">Pase Libre</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Cuota ($)</label>
+                        <input type="number" id="edit-fee" step="500">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="modal-cancel">Cancelar</button>
+                <button class="btn-primary" id="modal-save"><i class="fas fa-save"></i> Guardar Cambios</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script src="admin.js"></script>
+</body>
+
+</html>
